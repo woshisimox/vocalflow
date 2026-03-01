@@ -1,0 +1,31 @@
+<Window x:Class="VocalFlow.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VocalFlow Pill"
+        Width="420"
+        Height="130"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False">
+    <Border CornerRadius="24" Background="#1F1F2E" BorderBrush="#33334A" BorderThickness="1" Padding="16">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Ellipse Width="12" Height="12" Fill="{Binding StatusBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="灵语 VocalFlow" Foreground="#D8D8FF" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="{Binding AsrPreview}" Foreground="#AFAFD6" FontSize="12" TextTrimming="CharacterEllipsis" />
+                <ProgressBar Height="4" Margin="0,8,0,0" Value="{Binding AudioLevel}" Maximum="100" />
+            </StackPanel>
+
+            <TextBlock Grid.Column="2" Text="按住 Alt+Space 说话" Foreground="#8D8DB8" VerticalAlignment="Center" Margin="12,0,0,0" />
+        </Grid>
+    </Border>
+</Window>
